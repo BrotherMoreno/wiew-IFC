@@ -1,0 +1,19 @@
+{
+  "name": "view-ifc-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "View IFC — visor IFC ligero y embebible, pensado para móviles y PCs de gama baja",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm run build -w @view-ifc/core && npm run build -w view-ifc-demo",
+    "build:core": "npm run build -w @view-ifc/core",
+    "dev": "npm run build:core && npm run dev -w view-ifc-demo",
+    "typecheck": "npm run build:core && npm run typecheck -w @view-ifc/core && npm run typecheck -w view-ifc-demo",
+    "test": "npm run test -w @view-ifc/core",
+    "release:check": "npm run typecheck && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
