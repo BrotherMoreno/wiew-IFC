@@ -1,0 +1,16 @@
+{
+  "name": "view-ifc-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-wasm.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-wasm.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@view-ifc/core": "*", "three": "^0.187.0" },
+  "devDependencies": { "typescript": "^5.6.3", "vite": "latest", "@types/three": "^0.187.0" }
+}

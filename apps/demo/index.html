@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>View IFC — visor IFC ligero</title>
+  <meta name="description" content="Visor IFC embebible, optimizado para móviles y PCs de gama baja." />
+  <style>
+    :root { color-scheme: light dark; --bg:#0f1318; --fg:#e8edf3; --muted:#8b97a7; --accent:#ff8a00; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+    #app { position: fixed; inset: 0; }
+    #viewer { position: absolute; inset: 0; }
+    #hud { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+           padding: calc(env(safe-area-inset-top) + .5rem) .75rem .5rem; background: linear-gradient(#0f1318cc, #0f131800); z-index: 2; }
+    #hud h1 { font-size: 1rem; margin: 0 .5rem 0 0; }
+    button, select, label.btn { background:#1c232d; color:var(--fg); border:1px solid #2b3542; border-radius:8px; padding:.5rem .75rem; font:inherit; cursor:pointer; }
+    label.btn input { display:none; }
+    #status { position:absolute; left:.75rem; bottom:calc(env(safe-area-inset-bottom) + .75rem); right:.75rem; z-index:2; font-size:.85rem; color:var(--muted);
+              background:#0f1318d9; padding:.5rem .75rem; border-radius:8px; pointer-events:none; }
+    #bar { height:4px; background:#2b3542; border-radius:2px; margin-top:.4rem; overflow:hidden; }
+    #bar > i { display:block; height:100%; width:0; background:var(--accent); transition:width .15s; }
+    #drop { position:absolute; inset:0; display:none; place-items:center; background:#000a; z-index:3; font-size:1.2rem; }
+    body.embed #hud { display:none; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="viewer"></div>
+    <div id="hud">
+      <h1>View IFC</h1>
+      <label class="btn">Abrir .ifc<input id="file" type="file" accept=".ifc" /></label>
+      <select id="tier" title="Perfil de rendimiento">
+        <option value="auto">Auto</option><option value="low">Bajo</option><option value="mid">Medio</option><option value="high">Alto</option>
+      </select>
+      <button id="fit">Encuadrar</button>
+      <button id="cancel">Cancelar</button>
+    </div>
+    <div id="status">Arrastra un archivo .ifc o usa “Abrir .ifc”.<div id="bar"><i></i></div></div>
+    <div id="drop">Suelta el archivo IFC</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
