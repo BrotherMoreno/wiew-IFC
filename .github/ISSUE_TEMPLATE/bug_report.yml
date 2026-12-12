@@ -1,0 +1,36 @@
+name: Reporte de error
+description: Algo no carga, se cae o se ve mal
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "¿Qué pasó?"
+      description: "Describe el problema y lo que esperabas."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Dispositivo y navegador"
+      placeholder: "Redmi 9 / Chrome 130, o PC i3 4GB / Firefox"
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: "Perfil usado"
+      options: [auto, low, mid, high]
+  - type: input
+    id: size
+    attributes:
+      label: "Tamaño del IFC y esquema"
+      placeholder: "180 MB, IFC4"
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Código de error / consola"
+      render: shell
+  - type: markdown
+    attributes:
+      value: "Si puedes, adjunta un IFC mínimo que reproduzca el problema (no subas modelos confidenciales)."

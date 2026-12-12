@@ -1,0 +1,15 @@
+name: Propuesta
+description: Idea o mejora
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "¿Qué necesitas y por qué?"
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: "¿Cómo imaginas la API? (opcional)"
+      render: ts
