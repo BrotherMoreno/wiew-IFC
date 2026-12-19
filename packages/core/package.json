@@ -28,7 +28,7 @@
   "peerDependencies": { "three": ">=0.160.0" },
   "dependencies": { "web-ifc": "0.0.81" },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
     "three": "^0.187.0",
     "tsup": "^8.3.5",
