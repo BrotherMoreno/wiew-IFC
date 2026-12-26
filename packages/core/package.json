@@ -29,10 +29,10 @@
   "dependencies": { "web-ifc": "0.0.81" },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "@types/three": "^0.187.0",
-    "three": "^0.187.0",
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0",
     "tsup": "^8.3.5",
-    "tsx": "^4.19.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }
